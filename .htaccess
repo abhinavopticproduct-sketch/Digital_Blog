@@ -1,0 +1,17 @@
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Prevent directory listing
+Options -Indexes
+
+# Base directory (important for localhost)
+RewriteBase /digital_blog/
+
+# Allow existing files and folders
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# SEO-friendly post URLs
+# Example: /seo-tips-for-beginners
+RewriteRule ^([^/]+)/?$ post.php?slug=$1 [L,QSA]
